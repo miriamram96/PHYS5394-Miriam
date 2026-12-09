@@ -1,0 +1,5 @@
+Significances for 12000 trial values under H0
+===================
+Data 1: glrt value=10.6069; significance=0.0011667
+Data 1: glrt value=71.4192; significance=0
+Data 1: glrt value=2.7812; significance=0.090417
