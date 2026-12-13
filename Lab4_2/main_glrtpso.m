@@ -30,6 +30,9 @@ a3 = 3;
 rmin = [1, 1, 1];
 rmax = [180, 10, 10];
 
+%SDM: Avoid hardcoded numbers inside code segments. Put all parameter
+%initializations in one block.
+fltrOrdr = 100;
 
 % Number of independent PSO runs
 nRuns = 8;
@@ -50,7 +53,10 @@ sig = crcbgenqcsig(dataX,1,[a1,a2,a3]);
 [sig,~] = normsig4psd(sig,Fs,psdPosFreq,snr);
 
 % Data = noise + signal
-noiseVec = statgaussnoisegen(nSamples,[posFreq(:),psdPosFreq(:)],100,Fs);
+%SDM: Avoid startup transient by generating a longer sequence and
+%discarding samples affected by filter order.
+noiseVec = statgaussnoisegen(nSamples+floor(fltrOrdr/2),[posFreq(:),psdPosFreq(:)],fltrOrdr,Fs);
+noiseVec = noiseVec((floor(fltrOrdr/2)+1):end);
 dataY = noiseVec + sig;
 
 
